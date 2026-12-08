@@ -1,0 +1,12 @@
+{
+  "name": "tax-nuggets",
+  "owner": { "name": "Tax Nuggets" },
+  "metadata": { "description": "Agent skills from the Tax Nuggets team." },
+  "plugins": [
+    {
+      "name": "explainer-video",
+      "source": "./",
+      "description": "Short vertical explainer videos of code changes: animated diagrams, a Kokoro voice-over, word-synced captions and a themeable look."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "explainer-video",
+  "description": "Short vertical explainer videos of code changes: animated diagrams, a Kokoro voice-over, word-synced captions and a themeable look.",
+  "version": "0.1.0",
+  "author": { "name": "Tax Nuggets" },
+  "homepage": "https://github.com/TaxNuggetsAcademy/skills",
+  "repository": "https://github.com/TaxNuggetsAcademy/skills",
+  "license": "MIT",
+  "keywords": ["video", "explainer", "tts", "kokoro", "code review"]
+}

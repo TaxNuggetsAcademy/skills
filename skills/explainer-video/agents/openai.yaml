@@ -1,0 +1,6 @@
+interface:
+  display_name: "Explainer Video"
+  short_description: "Make a 1-minute explainer video of a major change"
+  default_prompt: "Use $explainer-video to make an explainer video of this branch's main change."
+policy:
+  allow_implicit_invocation: false

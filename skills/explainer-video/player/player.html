@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Explainer video player</title>
+<!-- theme.css (written by scripts/theme.mjs) sets the fonts and the --color-* and --font-* variables used below. -->
+<link rel="stylesheet" href="theme.css">
+<style>
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--color-background); font-family: var(--font-body); }
+#world { position: absolute; inset: 0; }
+text { font-family: var(--font-body); }
+.display { font-family: var(--font-display); font-weight: 700; }
+.mono { font-family: var(--font-mono); font-weight: 700; }
+#arrow-highlight path { fill: var(--color-highlight); stroke: var(--color-ink); }
+#caption { position: absolute; left: 0; right: 0; text-align: center; font: 800 76px/1 var(--font-body); color: #fff; letter-spacing: -1px; white-space: nowrap;
+  --shadow: color-mix(in srgb, var(--color-ink) 85%, transparent);
+  text-shadow: 0 5px 0 var(--shadow), 0 0 18px color-mix(in srgb, var(--color-ink) 55%, transparent), 3px 3px 0 var(--shadow), -3px 3px 0 var(--shadow); }
+#callout { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 128px; line-height: .95;
+  color: var(--color-highlight); -webkit-text-stroke: 14px var(--color-ink); paint-order: stroke fill; letter-spacing: 1px; }
+#callout.alert { color: var(--color-danger); -webkit-text-stroke-color: #fff; }
+#dim { position: absolute; inset: 0; background: color-mix(in srgb, var(--color-ink) 55%, transparent); opacity: 0; }
+.overlay-card { position: absolute; left: 60px; right: 60px; background: var(--color-card); border: 6px solid var(--color-ink); border-radius: 40px; overflow: hidden; opacity: 0; }
+.overlay-card .band { background: var(--color-danger); color: var(--color-highlight-soft); font: 700 54px/1.1 var(--font-display); padding: 30px 40px; }
+.overlay-card .body { padding: 34px 40px 40px; color: var(--color-ink); font: 600 40px/1.3 var(--font-body); }
+#end-card { position: absolute; left: 70px; right: 70px; top: 560px; background: var(--color-card); border: 6px solid var(--color-ink); border-radius: 48px; padding: 70px 60px 80px; text-align: center; opacity: 0; }
+#end-card img { max-width: 640px; max-height: 220px; margin-bottom: 60px; }
+#end-card h1 { font: 700 84px/1.05 var(--font-display); color: var(--color-ink); margin: 0 0 40px; }
+#end-card .pills { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+#end-card .pill { font: 700 36px/1 var(--font-body); padding: 18px 30px; border-radius: 999px; background: var(--color-primary); color: #fff; }
+#end-card .pill.highlight { background: var(--color-highlight); color: var(--color-ink); }
+#end-card .pill.surface { background: var(--color-surface); color: var(--color-ink); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow-highlight" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" stroke-width="1.2"/></marker>
+      <marker id="arrow-white" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fff"/></marker>
+    </defs>
+    <g id="camera"></g>
+  </svg>
+  <div id="dim"></div>
+  <div id="overlays"></div>
+  <div id="end-card"><img alt=""><h1></h1><div class="pills"></div></div>
+  <div id="callout"></div>
+  <div id="caption"></div>
+</div>
+<script src="theme.js"></script>
+<script src="svg-kit.js"></script>
+<script src="timeline.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
