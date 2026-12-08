@@ -11,9 +11,9 @@ Turns a major code change into a vertical explainer video of about one minute, b
 - a music bed the skill composes itself, so there is no licence to track;
 - checks that fail the render if it is over two minutes, too loud or quiet, or a caption drifts off the voice.
 
-![Three frames from an explainer video about how we launch product changes at Tax Nuggets, in our own theme](docs/product-launch-frames.jpg)
+<img src="docs/product-launch-frame.jpg" width="360" alt="A frame from an explainer video about how we launch product changes at Tax Nuggets, in our own theme">
 
-*Frames from a video we made with it, explaining how we launch product changes. It uses our own theme and real app screenshots.*
+*A frame from a video we made with it, explaining how we launch product changes. It uses our own theme and real app screenshots.*
 
 ### Make it yours
 
