@@ -87,7 +87,7 @@ Ask your agent for an explainer video of the change on your branch, or invoke th
 
 - An agent that can run shell commands.
 - Python 3.10-3.12 (for Kokoro), Node.js 20.11+, ffmpeg and Google Chrome.
-- The first run installs Kokoro and `playwright-core` under `/tmp/explainer-video/`, never in your repository.
+- The first run installs pinned versions of Kokoro and `playwright-core` under `~/.cache/explainer-video/`, never in your repository.
 - Tested on macOS. Captions and voices are English only.
 
 ### Example

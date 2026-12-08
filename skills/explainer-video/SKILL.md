@@ -26,7 +26,7 @@ Output stays outside the repository: never commit a video, audio, frames or note
 3. **Draft the storyboard.** Copy `examples/how-it-works/` to `$EXPLAINER_ROOT/storyboards/<name>/` and rewrite it, following [storyboard format](references/storyboard.md) and the theme's `style.md`. Keep `notes.md` beside it.
 4. **Approval checkpoint.** Send the user the script, a scene list with durations, and any departure from the theme's style. Wait for their go before the full render; preview stills are fine before that.
 5. **Preview.** Run this skill's `scripts/make-video.sh <storyboard.json> --stills 3,20,45` and look at every still.
-   - The first run installs Kokoro and `playwright-core` in `$EXPLAINER_ROOT`, which defaults to `/tmp/explainer-video/<branch>`, outside the repository.
+   - The first run installs Kokoro and `playwright-core` in `$EXPLAINER_ROOT`, which defaults to `~/.cache/explainer-video/<branch>` (or under `$XDG_CACHE_HOME`), outside the repository. Python packages are pinned in `scripts/requirements.txt`.
    - It needs Python 3.10-3.12, ffmpeg and Google Chrome.
 6. **Render.** Run this skill's `scripts/make-video.sh <storyboard.json>`. It writes `$EXPLAINER_ROOT/out/<name>.mp4`.
 7. **Check.** The render fails on any of these:
@@ -40,5 +40,5 @@ Output stays outside the repository: never commit a video, audio, frames or note
 
 ## Untrusted downloads
 
-The Kokoro weights download to `$EXPLAINER_ROOT/downloads/huggingface`. Every Python script runs with `python -I`.
+The Kokoro weights download to `$EXPLAINER_ROOT/downloads/huggingface`, from a fixed commit of the model repository. Every Python script runs with `python -I`.
 Put reference videos and any other downloads in their own new directory under `$EXPLAINER_ROOT`, and use absolute paths. Never delete anything outside it.

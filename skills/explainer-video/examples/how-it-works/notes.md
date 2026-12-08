@@ -5,17 +5,17 @@ The worked example explains this skill itself, so every claim cites a file in th
 | Claim in the script | Source |
 | --- | --- |
 | A storyboard holds sentences, cues, camera moves and scene scripts | `references/storyboard.md` |
-| Kokoro speaks each sentence (American or British by the voice's first letter) | `scripts/tts.py:30` |
-| It returns a time stamp for every word | `scripts/tts.py:39-40`, `scripts/build.mjs:17` |
+| Kokoro speaks each sentence (American or British by the voice's first letter) | `scripts/tts.py:41` |
+| It returns a time stamp for every word | `scripts/tts.py:51-52`, `scripts/build.mjs:17` |
 | Numbers must be spelled out, or alignment fails | `scripts/build.mjs:32` |
 | Each animation and camera move lands on its word | `player/player.js:13` (cues), `player/player.js:28` (camera) |
 | Captions follow the voice one or two words at a time | `player/player.js:39` |
-| Chrome draws every frame, at 30 fps | `scripts/render.mjs:12`, `scripts/render.mjs:34` |
+| Chrome draws every frame, at 30 fps | `scripts/render.mjs:13`, `scripts/render.mjs:35` |
 | ffmpeg mixes the voice and the music | `scripts/render.mjs:53`, `scripts/build.mjs:70`, `scripts/build.mjs:93` (music ducks under the voice) |
 | The music is written by the skill, with no third-party licence | `scripts/music.py:3`, `scripts/build.mjs:86` |
-| The render fails over two minutes | `scripts/render.mjs:11` |
-| The render fails if loudness drifts from -16 LUFS | `scripts/render.mjs:77` |
-| The render fails if a caption starts more than 0.15s off its word | `scripts/render.mjs:85` |
+| The render fails over two minutes | `scripts/render.mjs:12` |
+| The render fails if loudness drifts from -16 LUFS | `scripts/render.mjs:83` |
+| The render fails if a caption starts more than 0.15s off its word | `scripts/render.mjs:91` |
 | It cannot hear itself: pronunciation is unverified | `SKILL.md` (Check step) |
 | Colours, fonts, logo and voice live in one theme folder | `scripts/theme.mjs:49`, `scripts/theme.mjs:70`, `scripts/theme.mjs:80` |
 

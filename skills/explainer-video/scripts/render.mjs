@@ -6,6 +6,7 @@ import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const [buildDir, output, stillsFlag, stillsList] = process.argv.slice(2);
 const MAX_SECONDS = 120;
@@ -34,7 +35,7 @@ const { chromium } = createRequire(join(process.env.EXPLAINER_ROOT, "node/"))("p
 const browser = await chromium.launch({ channel: "chrome" });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on("pageerror", (error) => failures.push(`page error: ${error.message}`));
-await page.goto(`file://${join(buildDir, "player.html")}`);
+await page.goto(pathToFileURL(join(buildDir, "player.html")).href);
 await page.evaluate(() => window.playerReady);
 if (failures.length) throw new Error(failures.join("\n"));
 const stage = await page.$("#stage");
@@ -50,9 +51,14 @@ if (stillsFlag === "--stills") {
 } else {
   const encoder = spawn(
     "ffmpeg",
-    `-y -v error -f image2pipe -framerate ${FPS} -i - -i ${join(buildDir, "mix.wav")} -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart ${output}`.split(
-      " ",
-    ),
+    [
+      ..."-y -v error -f image2pipe -framerate".split(" "),
+      String(FPS),
+      ..."-i - -i".split(" "),
+      join(buildDir, "mix.wav"),
+      ..."-c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart".split(" "),
+      output,
+    ],
     { stdio: ["pipe", "inherit", "inherit"] },
   );
   for (let frame = 0; frame < Math.ceil(totalDuration * FPS); frame += 1) {
@@ -66,7 +72,7 @@ await browser.close();
 
 if (stillsFlag !== "--stills") {
   const duration = Number(
-    execFileSync("ffprobe", `-v error -show_entries format=duration -of csv=p=0 ${output}`.split(" ")),
+    execFileSync("ffprobe", [..."-v error -show_entries format=duration -of csv=p=0".split(" "), output]),
   );
   checkLength(duration, "Rendered video");
   const mix = loudness(output);

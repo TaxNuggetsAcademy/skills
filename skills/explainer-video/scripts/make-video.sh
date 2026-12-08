@@ -8,21 +8,31 @@ skill_dir="$(cd "$(dirname "$0")/.." && pwd)"
 repo_root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 branch=default
 [ -n "$repo_root" ] && branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null | tr '/' '-' || echo default)"
-export EXPLAINER_ROOT="${EXPLAINER_ROOT:-/tmp/explainer-video/$branch}"
+# A per-user folder, not a shared one such as /tmp, so no other user can plant the code that runs here.
+export EXPLAINER_ROOT="${EXPLAINER_ROOT:-${XDG_CACHE_HOME:-$HOME/.cache}/explainer-video/$branch}"
 if [ -n "$repo_root" ]; then
   case "$EXPLAINER_ROOT" in "$repo_root" | "$repo_root"/*) echo "EXPLAINER_ROOT must be outside the repository." >&2; exit 1 ;; esac
 fi
+mkdir -p "$EXPLAINER_ROOT"
+if [ ! -O "$EXPLAINER_ROOT" ]; then
+  echo "EXPLAINER_ROOT ($EXPLAINER_ROOT) belongs to another user." >&2
+  exit 1
+fi
 export HF_HOME="$EXPLAINER_ROOT/downloads/huggingface"
 export VENV_PYTHON="$EXPLAINER_ROOT/venv/bin/python"
+requirements="$skill_dir/scripts/requirements.txt"
 
-if [ ! -x "$VENV_PYTHON" ] || [ ! -d "$EXPLAINER_ROOT/node/node_modules/playwright-core" ]; then
+# Installs again whenever requirements.txt changes.
+if [ ! -x "$VENV_PYTHON" ] || ! cmp -s "$requirements" "$EXPLAINER_ROOT/venv/requirements.txt" ||
+  [ ! -d "$EXPLAINER_ROOT/node/node_modules/playwright-core" ]; then
   python_bin="$(command -v python3.12 || command -v python3.11 || command -v python3.10)" ||
     { echo "Kokoro needs Python 3.10-3.12." >&2; exit 1; }
   mkdir -p "$HF_HOME" "$EXPLAINER_ROOT/node"
   "$python_bin" -m venv "$EXPLAINER_ROOT/venv"
-  # torch 2.6+ loads the downloaded weights with weights_only, so they cannot run code.
-  "$VENV_PYTHON" -I -m pip install --quiet "kokoro==0.9.4" "torch>=2.6" soundfile scipy
-  npm install --silent --no-save --prefix "$EXPLAINER_ROOT/node" playwright-core@1.49.1
+  # Every package is pinned. torch 2.6+ loads the downloaded weights with weights_only, so they cannot run code.
+  "$VENV_PYTHON" -I -m pip install --quiet -r "$requirements"
+  cp "$requirements" "$EXPLAINER_ROOT/venv/requirements.txt"
+  npm install --silent --no-save --ignore-scripts --prefix "$EXPLAINER_ROOT/node" playwright-core@1.49.1
 fi
 
 storyboard="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
