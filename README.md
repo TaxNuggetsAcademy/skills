@@ -11,7 +11,37 @@ Turns a major code change into a vertical explainer video of about one minute, b
 - a music bed the skill composes itself, so there is no licence to track;
 - checks that fail the render if it is over two minutes, too loud or quiet, or a caption drifts off the voice.
 
-The look and voice live in a **theme**: colours by role, fonts, an optional logo, the default voice, and a `style.md` that sets the visual language. Copy `themes/default/`, change it, and point a storyboard at it. See [theming](skills/explainer-video/references/theming.md).
+### Make it yours
+
+Everything about the look and sound lives in one theme folder, and the rest of the skill never changes:
+
+```
+my-theme/
+  theme.json   colours, fonts, logo and default voice
+  style.md     how scenes should look, and the shape of the story
+```
+
+`theme.json` names colours by role, not by place, so every scene works in every theme:
+
+```json
+{
+  "name": "Mint",
+  "colors": {
+    "background": "#E8F4EE", "surface": "#D3EBDF", "card": "#FFFFFF", "pale": "#F4FAF7",
+    "ink": "#0F2A24", "muted": "#4D6B63", "rule": "#BCD8CB", "primary": "#0E7C66",
+    "highlight": "#FF6B9A", "highlightSoft": "#FFD3E1", "success": "#3A9D23", "danger": "#D7263D"
+  },
+  "fonts": {
+    "display": { "family": "Fraunces", "google": "Fraunces:wght@700;800" },
+    "body": { "family": "DM Sans", "google": "DM+Sans:wght@400;500;600;700;800" },
+    "mono": { "family": "IBM Plex Mono", "google": "IBM+Plex+Mono:wght@500;700" }
+  },
+  "logo": "logo.svg",
+  "voice": { "name": "af_heart", "speed": 1.1 }
+}
+```
+
+Copy [`themes/default/`](skills/explainer-video/themes/default), edit both files, then point a storyboard at it with `"theme": "../my-theme"` or set `EXPLAINER_THEME=/path/to/my-theme`. Fonts can also be local files, and the logo is optional. See [theming](skills/explainer-video/references/theming.md) for every field.
 
 ### Install
 
@@ -72,6 +102,10 @@ skills/<name>/          one folder per skill, in the Agent Skills format
   agents/openai.yaml    optional Codex display name and invocation policy
 .claude-plugin/         optional Claude Code plugin and marketplace manifests
 ```
+
+## Credits
+
+Made by Tom Quirk and George Hawkins at [Tax Nuggets](https://taxnuggetsacademy.com.au).
 
 ## Licence
 
